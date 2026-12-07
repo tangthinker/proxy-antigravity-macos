@@ -15,7 +15,7 @@ import (
 const (
 	// DefaultProxyURL is the usual local mixed HTTP/SOCKS port. Override with
 	// ANTIGRAVITY_PROXY or the --proxy flag.
-	DefaultProxyURL = "http://127.0.0.1:1080"
+	DefaultProxyURL = "http://127.0.0.1:7890"
 
 	DefaultAppPath = "/Applications/Antigravity.app"
 	DefaultAppName = "Antigravity Proxy"
@@ -90,7 +90,7 @@ func (o *Options) Normalize() (*url.URL, error) {
 	return u, nil
 }
 
-// NormalizeProxy accepts "127.0.0.1:1080", "http://host:port" or
+// NormalizeProxy accepts "127.0.0.1:7890", "http://host:port" or
 // "socks5://host:port" and returns a URL safe for both Go and Chromium.
 func NormalizeProxy(raw string) (*url.URL, error) {
 	raw = strings.TrimSpace(raw)

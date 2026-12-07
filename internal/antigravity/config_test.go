@@ -20,6 +20,8 @@ func TestNormalizeProxy(t *testing.T) {
 		want string
 		err  bool
 	}{
+		{"", "http://127.0.0.1:7890", false},
+		{"127.0.0.1:7890", "http://127.0.0.1:7890", false},
 		{"127.0.0.1:1080", "http://127.0.0.1:1080", false},
 		{"http://127.0.0.1:7890", "http://127.0.0.1:7890", false},
 		{"socks5://127.0.0.1:1080", "socks5://127.0.0.1:1080", false},
@@ -72,6 +74,13 @@ func TestMergeEnvRemovesStaleProxy(t *testing.T) {
 	}
 	if seen["PATH"] != "/bin" || seen["OTHER"] != "1" {
 		t.Errorf("unrelated env lost: %v", got)
+	}
+}
+
+func TestDefaultOptionsProxyURL(t *testing.T) {
+	t.Setenv(ProxyEnvVar, "")
+	if got := DefaultOptions().ProxyURL; got != "http://127.0.0.1:7890" {
+		t.Fatalf("DefaultOptions().ProxyURL = %q, want http://127.0.0.1:7890", got)
 	}
 }
 
